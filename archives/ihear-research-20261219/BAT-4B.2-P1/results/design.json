@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "description": "P1 matched whole-run study. Fixed sequence. No controller uses this analysis plan.",
+  "comparison": "BAT-4B.1/final vs spin, different only at direct spin predicate in lane.cpp",
+  "mode_order": [
+    "diagnostic",
+    "enforce"
+  ],
+  "main": "x1 y1 y2 y3 x2 y4 y5 x3 y6 y7 y8 x4",
+  "order_y": "AB BA BA AB BA AB AB BA",
+  "order_x": "AB BA BA AB",
+  "order_t": "AB BA",
+  "pair_unit": "one controller run within each balanced pair, second listed arm minus A regardless of execution order",
+  "x": "AA noise, final vs final, P0 external observer only",
+  "y": "AB, P0 external observer only",
+  "t": "P0 internal probes with spin entry timestamp and role-filtered tracefs, independent of primary matrix",
+  "primary": [
+    "whole diagnostic P99.9 of start-minus-release for P16..P19, pooled within one run",
+    "count of A-miss segment starts with P19>D and offer<=D"
+  ],
+  "tests": "two-sided exact paired sign tests ignoring zero differences, Holm correction within the two primary metrics, alpha .05; exploratory sign-flip means, full paired values and AA reference. No iid-step inference. Fixed order limits inference.",
+  "secondary": [
+    "diagnostic A misses and heads, tails, maximum backlog",
+    "P16..19 individual tails, neighbors, residual causes",
+    "CPU and thread resources, ACK, first next physical integration, planner",
+    "strict rejection, observed completed simulated time capped at 22.210 s, completion proportion and discordant pairs"
+  ],
+  "hold": [
+    "CPU 15/23/10",
+    "20 Hz, 200 Hz, delay 5 ms, native step 250 us, width 1",
+    "absolute release per step",
+    "C1b window and terminal interlock",
+    "original scorer and prefix bytes"
+  ],
+  "failure_policy": "All raw records retained. No replacement based on outcome. An interrupted launcher failure would be isolated separately from a strict rejection. Trace never pooled with main."
+}

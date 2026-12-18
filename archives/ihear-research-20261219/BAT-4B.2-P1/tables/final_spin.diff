@@ -1,0 +1,11 @@
+--- final/lane.cpp
++++ spin/lane.cpp
+@@ -188,7 +188,7 @@
+             due=a->release+250000*end;
+             if(end>17 || due<t[0]) { a->result=-61;return; }
+         }
+-        if(due && a->count==19 && i>19-1) {
++        if(due && a->count==19 && a->remaining==20 && i>=15) {
+             while(nanosec()<due) {
+                 __builtin_ia32_pause();
+                 std::atomic_signal_fence(std::memory_order_seq_cst);
