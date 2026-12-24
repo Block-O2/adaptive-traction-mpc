@@ -4,7 +4,15 @@
 
 ## iHEAR
 
-The [original-speed comparison](ihear/iHEAR_B16_vs_RT7a_P00-P04.mp4) and [4× highlights](ihear/highlights.mp4) replay completed simulations. The [poster](ihear/paired-replay.png) is a decoded frame. [Media hashes](ihear/sha256.json) cover both videos, the poster and the six standalone figures.
+[Download full MP4 · 83 s at 1×](https://raw.githubusercontent.com/Block-O2/adaptive-traction-mpc/main/assets/ihear/iHEAR_B16_vs_RT7a_P00-P04.mp4) · [Download highlights · 21 s at 4×](https://raw.githubusercontent.com/Block-O2/adaptive-traction-mpc/main/assets/ihear/highlights.mp4)
+
+| Loop | Source interval | Playback |
+|---|---:|---:|
+| [P00 · Nominal leg](ihear/p00-standard-2x.gif) | 0.00–17.00 s | 2× · 8.50 s |
+| [P01 and P02 · Segment mass](ihear/p01-p02-mass-4x.gif) | 17.00–50.04 s | 4× · 8.26 s |
+| [P03 and P04 · Segment length](ihear/p03-p04-length-4x.gif) | 50.04–83.00 s | 4× · 8.24 s |
+
+The [original media manifest](ihear/sha256.json) covers the two MP4 files, the [still frame](ihear/paired-replay.png) and six figures. Check the three GIFs separately with `sha256sum -c assets/ihear/loops.sha256` from the repository root using the [loop checksums](ihear/loops.sha256).
 
 | Topic | Material |
 |---|---|

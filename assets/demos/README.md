@@ -2,9 +2,9 @@
 
 [Home](../../README.md) · [Media index](../README.md) · [Task measurements](../../research/ihear/phase1/evidence/five/task.csv)
 
-[Full video · 83 s](../ihear/iHEAR_B16_vs_RT7a_P00-P04.mp4) · [Highlights · 20.84 s](../ihear/highlights.mp4) · [Video metadata](../../research/ihear/phase1/evidence/five/videos.csv)
+[Download full MP4 · 83 s at 1×](https://raw.githubusercontent.com/Block-O2/adaptive-traction-mpc/main/assets/ihear/iHEAR_B16_vs_RT7a_P00-P04.mp4) · [Download highlights · 21 s at 4×](https://raw.githubusercontent.com/Block-O2/adaptive-traction-mpc/main/assets/ihear/highlights.mp4) · [Video metadata](../../research/ihear/phase1/evidence/five/videos.csv)
 
-Both H.264 files are 1920 × 1080 at 25 fps. Open the MP4 link and download the raw file for local playback if GitHub only shows the file page.
+Both downloads are 1920 × 1080 H.264 video at 25 fps. The [three looping previews](../README.md#ihear) use the original-speed video. Each 848 × 477 GIF samples both panels and their traces together at 12.5 fps. Shorter final frame delays preserve each chapter boundary. The speed label indicates playback speed. The clock and measurements remain in simulation time.
 
 | Start in full video | Model | Variation |
 |---:|---|---|

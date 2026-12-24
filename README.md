@@ -2,11 +2,11 @@
 
 iHEAR studies how a robot can guide a leg through deep flexion and back while limiting the force at the supporting cuff. It combines **model predictive control (MPC)**, online identification of human limb dynamics and **200 Hz feedback**. In MuJoCo, an xMate CR12 arm supports a passive leg through a cuff on the shank.
 
-[Watch highlights · 21 s at 4×](assets/ihear/highlights.mp4) · [Full comparison · 83 s at 1×](assets/ihear/iHEAR_B16_vs_RT7a_P00-P04.mp4) · [Figures (PDF)](research/ihear/phase1/evidence/five/iHEAR_Figures.pdf) · [Run guide](docs/reproduction.md)
+[Download full MP4 · 83 s at 1×](https://raw.githubusercontent.com/Block-O2/adaptive-traction-mpc/main/assets/ihear/iHEAR_B16_vs_RT7a_P00-P04.mp4) · [Download highlights · 21 s at 4×](https://raw.githubusercontent.com/Block-O2/adaptive-traction-mpc/main/assets/ihear/highlights.mp4) · [Figures (PDF)](research/ihear/phase1/evidence/five/iHEAR_Figures.pdf) · [Run guide](docs/reproduction.md)
 
-[![Paired MuJoCo replay showing the baseline on the left and personalized MPC on the right, with cuff loads and joint angles](assets/ihear/paired-replay.png)](assets/ihear/highlights.mp4)
+![P00 at 2× speed. The baseline on the left and personalized MPC on the right guide the nominal leg through flexion and return, with synchronized cuff loads and joint angles.](assets/ihear/p00-standard-2x.gif)
 
-*The two panels share a task clock. Each holds its final frame after completion. [Video chapters](assets/demos/README.md)*
+*P00 · Nominal leg at 2× speed. Both panels share a task clock and hold their final frame after completion. [Video chapters](assets/demos/README.md)*
 
 **All five simulated leg models showed lower integrated, mean and peak cuff force, as well as lower joint jerk.** Across the five models, integrated force fell by 29.25%. The trade-offs included higher cuff moments, a 0.676° increase in joint tracking RMS error and less clearance above the bed.
 
@@ -27,6 +27,20 @@ The [MPC objective](research/ihear/phase1/engine/BAT-0/score.py) balances cuff l
 ## Five paired simulations
 
 Both controllers ran on a nominal leg and four variants with ±20% segment mass or ±5% segment length. Each task began at 5° hip and 10° knee flexion, reached 120° at both joints, held for at least 0.5 s and returned. All ten tasks met the endpoint and simulated physical checks.
+
+<details>
+<summary><strong>Segment mass</strong> · P01 (−20%) and P02 (+20%) · 4× speed</summary>
+
+![Paired simulations with lighter and heavier thigh and shank segments, shown in sequence at 4× speed.](assets/ihear/p01-p02-mass-4x.gif)
+
+</details>
+
+<details>
+<summary><strong>Segment length</strong> · P03 (−5%) and P04 (+5%) · 4× speed</summary>
+
+![Paired simulations with shorter and longer thigh and shank segments, shown in sequence at 4× speed.](assets/ihear/p03-p04-length-4x.gif)
+
+</details>
 
 | Task metric · five-model mean | Baseline (B16) | Proposed (RT7a) | Change |
 |---|---:|---:|---:|
