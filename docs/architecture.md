@@ -1,101 +1,42 @@
-# Control Architecture
+# From measurements to motion
 
-[Home](../README.md) · [Overview](overview.md) · [Roadmap](development-roadmap.md)
+[Home](../README.md) · [Study design](overview.md) · [Code map](../research/ihear/README.md)
 
-![Control and research layers](../assets/figures/control-architecture.svg)
+![Multi-rate feedback and identification diagram](../assets/figures/ihear-feedback.svg)
 
-The figure summarizes the shared control direction and later research
-extensions. It is a documentation diagram, not a claim that every block is
-integrated on this branch.
+## Human Identifier
 
-## Stage 3–4 on This Branch
+The controller observes the robot and the six components of the cuff wrench. A session estimate describes hip position in the motion plane, thigh length, knee-to-cuff distance and effective joint dynamics. A good torque prediction can coexist with uncertain individual parameters.
 
-```mermaid
-flowchart LR
-    P["MuJoCo: robot + Human V2 + cuff + bed"] --> M["Robot/cuff measurements"]
-    M --> E["Human-state reconstruction and effective-dynamics estimation"]
-    E --> T["Causal incumbent/challenger trust"]
-    T --> C["Constrained Human-space MPC"]
-    M --> V["Robot Jacobian velocity feedback"]
-    C --> G["Safety Filter / BRAKE and cuff allocation"]
-    V --> G
-    G --> A["Robot joint torque"]
-    A --> P
-    P -.-> Q["Offline evaluation: saved human state and task metrics"]
-```
+The [baseline adapter](../research/ihear/phase1/engine/rt7a/baseline_run.py) calls the [commissioning identifier](../research/ihear/phase1/engine/rt7a/liveid.py). It collects 352 samples per session, processes them sequentially at the end of identification and retains the fitted dynamics and residual correction through the task.
 
-The [Stage-3 package](../stages/stage3_full3d/README.md) owns the coupled plant.
-The [Stage-4 package](../stages/stage4_adaptive_control/README.md) owns estimation,
-trust, MPC and its validation tools. Robot-facing state, cuff pose/twist and
-reconstructed wrench feed the controller. Simulator human state and true
-parameters are reserved for evaluation.
+For RT7a, static support measurements initialize the model. The [listener](../research/ihear/phase1/engine/rt7a/cd_listener.py) receives time-ordered observations. The [continuous estimator](../research/ihear/phase1/engine/rt7a/continuous.py) first fits at 0.280 s and then every 20 ms. Candidate validation, [switching](../research/ihear/phase1/engine/rt7a/cd_switch.py) and execution are separate events. A candidate can influence control only after a successful handover.
 
-The Stage-4 model is control-effective; it does not establish recovery of
-patient anatomy. A population prior remains active until a challenger passes
-the causal validation contract. Estimation uses smoothed pose history, while
-robot translational damping feedback uses the separate cuff-center Jacobian
-velocity path. The original
-[current-state record](../stages/stage4_adaptive_control/docs/research/CURRENT_STATE.md)
-defines the exact frozen controller and measurement semantics.
+| Recorded across five RT7a tasks | Count |
+|---|---:|
+| Observations including terminal samples | 12,037 |
+| Fits | 2,940 |
+| Validation events | 100 |
+| Switch proposals / model commits | 0 / 0 |
+| Verified plans | 1,200 |
+| Feedback intervals | 12,032 |
 
-## Later Stage-5 Research Snapshot
+Of the 100 validation events, 35 had insufficient excitation and 65 showed too little gain on held-out measurements. The startup model remained active throughout motion.
 
-The [archived system architecture](https://github.com/Block-O2/adaptive-traction-mpc/blob/11af82a7ee35ae3c8e41e4b84d235a494b117d8d/SYSTEM_ARCHITECTURE.md)
-and its source closure describe this later chain:
+[Estimator decisions](../research/ihear/phase1/evidence/five/L6_decisions.csv) · [Commit records](../research/ihear/phase1/evidence/five/commits.csv) · [Module checks](../research/ihear/phase1/evidence/five/modules.csv)
 
-```mermaid
-flowchart TD
-    M["Causal robot/cuff measurements + commissioned belief"] --> E["Estimated human state and versioned request"]
-    E --> B["Finite-candidate Human waypoint MPC"]
-    E -.-> L["Optional isolated motion / learning interface"]
-    B --> S["Quintic scheduler and certificates"]
-    L -. "reference intent / ranking" .-> S
-    S --> R["Rolling reference, splice and governor"]
-    R --> G["Current-state admission: age / phase / versions"]
-    G --> F["Feedback and cuff wrench allocation"]
-    G --> X["Carry / braking / fallback / fresh-state replan"]
-    X --> F
-    F --> A["Executable robot torque + applied receipts"]
-    A --> P["Native MuJoCo plant"]
-    P --> M
-    P -. "evaluation only" .-> Q["Task, motion, interaction-load and smoothness analysis"]
-```
+![Prediction errors and distinction between estimated and applied models](../assets/ihear/09_identification.png)
 
-Learning interfaces propose motion intent or candidate rankings in these
-studies. They do not automatically replace actuator torque control or bypass
-the scheduler, admission checks and fallback. A selected proposal, an accepted
-plan and a command applied for actual native physics steps are distinct events.
-The source, model, feature/action contract and receipt format must come from
-the same snapshot.
+The offline evaluation uses a fixed grid of 3,072 joint states and accelerations. It measures RMS two-joint torque prediction error, including the applied residual if present. The mean across models was 0.608 N·m for B16 and about 0.000098 N·m for RT7a. The nominal prior already matched the nominal dynamics. Fitting slightly increased error in that case. The near-zero RT7a result depends on the idealized measurement and preload conditions described in the [study design](overview.md).
 
-## Time and Execution Boundaries
+## Planning and feedback
 
-The later architecture records several different time scales:
+The [RT7a entry](../research/ihear/phase1/engine/rt7a/run_rt.py) coordinates planning, native feedback and the simulated plant. A separate [planning worker](../research/ihear/phase1/engine/rt7a/providers/upper.py) supplies references on a 50 ms cycle. Every 5 ms the feedback path uses the current estimate and measurements, predicts the response and checks the proposed command. A write and its acknowledgement have separate timestamps. Twenty 0.25 ms physics steps span one feedback interval.
 
-| Contract | Purpose | Interpretation |
-| --- | --- | --- |
-| 0.25 ms native MuJoCo step | Dynamics and native trace grid | A simulation step, not host compute latency |
-| 5 ms feedback service | Reference/feedback/command service | A target service interval, not proof every host run meets it |
-| 40 ms bridge | Proposal-to-reference transition contract | Not a free learning-inference budget |
-| 100 ms lifecycle | Age/version/phase validity from the source measurement | Retrying does not refresh measurement age |
+In the five tasks the initial interval used the final support command. Of 12,032 new task receipts, 12,027 preceded further integration. The five terminal receipts had no subsequent step. This distinction matters when attributing an observed motion to a command.
 
-`SCIENTIFIC_SIMULATION` supports comparable physical-time execution while host
-computation can take longer. `REALTIME_CHARACTERIZATION` investigates host-clock
-effects such as planning delay and stale-command handling. Passing one does
-not qualify the other. Historical timing improvements, deadline misses,
-R2/strict55 failures and unfinished runtime packages retain their individual
-scope; there is no unified hard-realtime baseline established by this guide.
+## Which clock?
 
-## Open Architecture Questions
+Simulation time determines the scored trajectory. Host time measures elapsed computation. The independent strict test adds a deadline on the native write path. A timely plan alone cannot establish timely actuation. The [timing records](experiments/README.md#strict-host-clock-test) retain rejected writes and distinguish readback, acknowledgement and first physical effect.
 
-- How should waypoint posture, timing and segment transitions be optimized
-  jointly without changing task completion or the execution/safety contract?
-- Which variations in measured force come from reference transitions, feedback,
-  contact or required human torque?
-- Which learning inputs and actions offer useful state-dependent decisions
-  beyond a strong fixed recipe or equal-budget traditional optimizer?
-- What portable source and dependency closure should become the next reviewed
-  Stage-5 integration baseline?
-
-The [next-generation discussion](https://github.com/Block-O2/adaptive-traction-mpc/blob/11af82a7ee35ae3c8e41e4b84d235a494b117d8d/NEXT_GENERATION_ARCHITECTURE.md)
-contains proposals, not implemented capabilities or new validation.
+For the earlier adaptive MPC design see the [Stage 4 schematic](../assets/figures/control-architecture.svg) and [research record](../stages/stage4_adaptive_control/docs/research/CURRENT_STATE.md).

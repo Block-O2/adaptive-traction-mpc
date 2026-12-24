@@ -1,0 +1,33 @@
+# This scope is intentionally local. The original research tree has its own rules.
+/outputs/
+/runs/
+/artifacts/
+/scratch/
+/.local/
+/configs/local/
+/repetition/outputs/
+/repetition/runs/
+/repetition/cache/
+*.so
+*.o
+*.pyc
+__pycache__/
+# Keep these small frozen references, even though their paths look like outputs.
+!/phase1/engine/rt7a/results/
+!/phase1/engine/rt7a/results/audit.json
+# Ignore products even if the low-level phase1 entry is used by mistake.
+/phase1/engine/rt7a/runs/
+/phase1/engine/rt7a/raw/
+/phase1/engine/rt7a/work/
+/phase1/engine/rt7a/env/
+/phase1/engine/rt7a/replay/
+/phase1/engine/rt7a/scores/
+/phase1/engine/rt7a/logs/
+/phase1/engine/rt7a/results/compare_*.json
+/phase1/engine/rt7a/results/bl_check.json
+# The public policy manifest uses actor.npz for inference. Keep optimizer snapshots local.
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.pkl.gz

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="432" viewBox="0 0 1160 432" role="img" aria-labelledby="name details">
+  <title id="name">iHEAR · RT7a measurement and control loop</title>
+  <desc id="details">Measured state and wrench feed the human identifier and controller. Checked estimates can update the active model. The planner and feedback loop drive the coupled simulation. Ground truth is available separately for evaluation.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#466079"/></marker>
+    <marker id="update" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#B55912"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#142E48;font-size:21px;font-weight:bold}
+      .small{font-size:18px;font-weight:normal;fill:#466079}
+      .tag{font-size:16px;letter-spacing:1px;fill:#008073}
+      .core{fill:#008073}
+      .gold{fill:#B55912}
+      .node{fill:#F6F8FA;stroke:#D4DFE7;stroke-width:1.5}
+      .path{fill:none;stroke:#466079;stroke-width:2.4;marker-end:url(#arrow);stroke-linejoin:round}
+      .gate{stroke:#B55912;stroke-dasharray:7 6;marker-end:url(#update)}
+    </style>
+  </defs>
+  <rect width="1160" height="432" fill="#FFFFFF"/>
+  <text x="34" y="40" class="tag">01   MEASURE</text>
+  <text x="319" y="40" class="tag">02   IDENTIFY AND CHECK</text>
+  <text x="849" y="40" class="tag">03   SELECT MODEL</text>
+  <rect class="node" x="34" y="64" width="234" height="110" rx="10"/>
+  <text x="53" y="98">Sensor stream</text>
+  <text x="53" y="128" class="small">Robot kinematics</text>
+  <text x="53" y="152" class="small">Six-axis cuff wrench</text>
+  <path class="path" d="M268 119H317"/>
+  <rect class="node" x="320" y="64" width="460" height="110" rx="10"/>
+  <text x="341" y="98" class="core">Human Identifier</text>
+  <text x="341" y="128" class="small">Supported start → initial geometry and dynamics</text>
+  <text x="341" y="152" class="small">In motion → fit candidates and verify updates</text>
+  <path class="path gate" d="M780 119H846"/>
+  <rect x="849" y="64" width="277" height="110" rx="10" fill="#FFF7F0" stroke="#D4DFE7" stroke-width="1.5"/>
+  <text x="869" y="98" class="gold">Active model</text>
+  <text x="869" y="128" class="small">Gated publication</text>
+  <text x="869" y="152" class="small">0 switches in 5 tasks</text>
+  <path class="path" d="M987 174V251"/>
+  <path class="path" d="M150 174V209H907V251"/>
+  <path class="path" d="M683 209V251"/>
+  <text x="348" y="235" class="small">Measured feedback</text>
+  <rect class="node" x="849" y="254" width="277" height="105" rx="10"/>
+  <text x="869" y="282" class="tag">20 Hz</text>
+  <text x="869" y="312" class="core">Predictive planner</text>
+  <text x="869" y="339" class="small">Motion reference</text>
+  <path class="path" d="M849 306H783"/>
+  <rect class="node" x="532" y="254" width="248" height="105" rx="10"/>
+  <text x="551" y="282" class="tag">200 Hz</text>
+  <text x="551" y="312" class="core">Feedback control</text>
+  <text x="551" y="339" class="small">Predict and check</text>
+  <path class="path" d="M532 306H436"/>
+  <rect class="node" x="106" y="254" width="327" height="105" rx="10"/>
+  <text x="126" y="282" class="tag">4 kHz   /   MuJoCo</text>
+  <text x="126" y="312">Robot, cuff and passive leg</text>
+  <text x="126" y="339" class="small">Integrate the accepted command</text>
+  <path class="path" d="M106 306H59V177"/>
+  <text x="106" y="402" class="small">Offline evaluation uses simulated joint states, task events and command records.</text>
+</svg>

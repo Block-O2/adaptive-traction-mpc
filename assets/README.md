@@ -1,33 +1,18 @@
-# Presentation Assets
+# Research media
 
-[Home](../README.md) · [Demo notes](demos/README.md) · [Architecture](../docs/architecture.md)
+[Home](../README.md) · [Replay chapters](demos/README.md) · [Sources and rights](../docs/third-party.md)
 
-Existing simulation media stays with its stage. This index avoids copying
-large videos, raw traces or frozen evidence into a second assets tree.
+## iHEAR
 
-| Asset | Source and role |
-| --- | --- |
-| [Control architecture](figures/control-architecture.svg) | New vector documentation diagram; shared control direction and explicitly optional later research |
-| [Stage-4 MuJoCo GIF](../stages/stage4_adaptive_control/results/media/readme/hero_fixed_vs_adaptive.gif) | Existing 800×450, 80-frame visualization replay; reused by the root README |
-| [Visualization source manifest](../stages/stage4_adaptive_control/results/controller_validation/visualization_sources/visualization_source_manifest.json) | Frozen source traces, controller identities and panel-selection provenance |
-| [Professor-video manifest](../stages/stage4_adaptive_control/results/summaries/professor_video_manifest.json) | Existing renderer, camera, source hashes and replay-only semantics; full MP4 files remain outside this branch |
-| [Stage-2 nominal GIF](../stages/stage2_linkage/results/final/nominal_full_cycle.gif) | Earlier planar linkage demonstration; not Stage-5 footage |
-| [Later research figures](https://github.com/Block-O2/adaptive-traction-mpc/tree/11af82a7ee35ae3c8e41e4b84d235a494b117d8d/figures) | Archived figures/CSVs derived from selected saved arrays; comparison conditions remain in the archive |
+The [original-speed comparison](ihear/iHEAR_B16_vs_RT7a_P00-P04.mp4) and [4× highlights](ihear/highlights.mp4) replay completed simulations. The [poster](ihear/paired-replay.png) is a decoded frame. [Media hashes](ihear/sha256.json) cover both videos, the poster and the six standalone figures.
 
-## Provenance and Reuse
+| Topic | Material |
+|---|---|
+| System | [Current feedback loop](figures/ihear-feedback.svg) · [Human Identifier](ihear/09_identification.png) |
+| Interaction | [Five pairs](ihear/03_loads.png) · [Force decomposition](ihear/04_force_partition.png) · [Nominal motion](ihear/05_P00_motion.png) |
+| Performance | [Scientific clock](ihear/10_compute.png) · [Strict host clock](ihear/11_Final_C_realtime.png) |
+| All figures | [Eleven-figure PDF](../research/ihear/phase1/evidence/five/iHEAR_Figures.pdf) |
 
-The Stage-4 GIF is reused without modification. SHA-256:
+## Earlier stages
 
-```text
-d8496ca2c5c00818afc7ee828cef1c1fbd688237c622737fb692b42d9fdb0bd8
-```
-
-Its renderer is documented as saved `qpos` → `mj_forward` → MuJoCo rendering,
-with no new controller rollout. The GIF illustrates the simulation scene;
-it does not qualify realtime execution, hardware performance or clinical use.
-
-The robot mesh/model originates from the vendored MuJoCo Menagerie UR10e
-snapshot. Preserve its [license](../stages/stage3_full3d/vendor/mujoco_menagerie/universal_robots_ur10e/LICENSE)
-and [provenance](../stages/stage3_full3d/vendor/PROVENANCE.md).
-A project-wide license remains an owner decision. The diagram does not
-introduce externally sourced artwork or additional model assets.
+The [Stage 4 diagram](figures/control-architecture.svg), [fixed and adaptive MPC replay](../stages/stage4_adaptive_control/results/media/readme/hero_fixed_vs_adaptive.gif), [source manifest](../stages/stage4_adaptive_control/results/controller_validation/visualization_sources/visualization_source_manifest.json) and [video manifest](../stages/stage4_adaptive_control/results/summaries/professor_video_manifest.json) document the earlier study. The [Stage 2 animation](../stages/stage2_linkage/results/final/nominal_full_cycle.gif) illustrates planar motion. See [research notes](../docs/research-notes/README.md) for the archived Stage 5 work.

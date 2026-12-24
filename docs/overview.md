@@ -1,76 +1,43 @@
-# Project Overview
+# Interpreting the five-model comparison
 
-[Home](../README.md) · [Architecture](architecture.md) · [Roadmap](development-roadmap.md)
+[Home](../README.md) · [Results by model](experiments/README.md) · [Architecture](architecture.md)
 
-## Research Direction
+## What changed between systems?
 
-Adaptive Traction MPC studies robot-assisted lower-limb motion in MuJoCo.
-A robot interacts with a passive two-joint leg through a cuff, with a support
-surface and explicit coupled mechanics. The development goal is to combine
-tracking, interaction-load management and personalization under uncertain
-human dynamics.
+The study compares two complete approaches to personalization in a coupled robot–cuff–leg simulation. Each starts from the same nominal hip and knee angles. Their startup mechanics, identification procedures, references and command paths differ. A paired difference cannot isolate the contribution of any one component.
 
-The project develops the simulation plant, measurement interfaces, estimation,
-control, motion generation and evaluation tools together. Its scope is
-simulation-based robotics research. It has not reached robot/human trials or
-clinical validation.
+| Condition | Commissioned baseline (B16) | Proposed controller (RT7a) |
+|---|---|---|
+| Before motion | 7.025 s physical commissioning and 3.025 s recovery | 201 supported intervals, 1.005 s |
+| Model in motion | Session fit held fixed | Startup fit with gated updates enabled |
+| Observed updates during motion | None by design | No candidate published |
+| Time charged to task metrics | Outward motion, hold and return | Same task boundaries |
 
-## Development Stages
+The simulator uses physical parameters to assemble RT7a in loaded equilibrium. Establishing that preload in the physical world would take time. The startup estimator uses a prior and the current session's measurements. The simulator's ground truth supplies evaluation labels. See the [entry states](../research/ihear/phase1/evidence/five/entry.csv) and [differences](../research/ihear/phase1/evidence/five/entry_delta.csv).
 
-| Stage | Engineering question | Retained implementation |
-| --- | --- | --- |
-| [1](../stages/stage1/README.md) | How do estimation and uncertain dynamics affect traction MPC? | Single-link Spring2D, state/parameter estimation, planner/tracker studies |
-| [2](../stages/stage2_linkage/README.md) | How can robot motion drive a two-joint leg through a cuff? | Planar Human V2, rigid cuff linkage, reconstructed wrench |
-| [3](../stages/stage3_full3d/README.md) | How can the coupled task use a full-3D robot model? | Torque-actuated UR10e surrogate, frames, robot/Human/cuff plant |
-| [4](../stages/stage4_adaptive_control/README.md) | When should an estimated effective-dynamics model enter MPC? | Causal estimation, incumbent/challenger trust, constrained MPC, saved simulation studies |
-| [5, archived snapshot](https://github.com/Block-O2/adaptive-traction-mpc/tree/11af82a7ee35ae3c8e41e4b84d235a494b117d8d/stages/stage5_personalized_motion_learning) | How should motion planning, personalization and learning connect to protected execution? | Human waypoint planning, scheduler/governor, execution lifecycle and isolated research variants |
+## What does lower force mean?
 
-The stages record successive development, not interchangeable controller
-packages. Stage 4 imports Stage 3 explicitly. Stage 1 and Stage 2 both expose
-historical `traction_mpc` packages and should use separate environments rather
-than be installed together indiscriminately.
+For each 5 ms interval we use the Euclidean norm of the human-side cuff force at the left endpoint. Its integral equals mean force times task duration. The same convention applies to moment. The terminal sample contributes no extra interval. Peak values on this grid can differ from peaks at the 0.25 ms physics step.
 
-## Current Development Context
+For one pair let **T** denote duration and **F** mean force. Subscripts B and R identify the two controllers. The exact reduction in force integral splits into two terms.
 
-The default branch's source baseline is the 2026-09-08 Stage 1–4 checkpoint
-(`2c2140deac8ef91aa69c57af886243f68df485ec`). The
-[2026-10-28 archive branch](https://github.com/Block-O2/adaptive-traction-mpc/tree/archive/research-closure-20261028)
-contains later Stage-5 source, side studies, selected learning artifacts and
-portable reproduction tools. Links in these guides pin that reviewed snapshot
-to `11af82a7ee35ae3c8e41e4b84d235a494b117d8d`.
+| Term | Per-pair contribution | Share across the five pairs |
+|---|---|---:|
+| Duration | (Tᴮ − Tᴿ) × (Fᴮ + Fᴿ) / 2 | 74.63% |
+| Mean force | (Fᴮ − Fᴿ) × (Tᴮ + Tᴿ) / 2 | 25.37% |
 
-The archive's title and older stage guides describe completed or paused
-studies. Those local conclusions remain historical records. The overall
-repository continues as a work-in-progress research platform; these new
-guides do not promote all archived modules into an integrated default system.
+Each share divides the sum of one term by the total reduction. This arithmetic splits the interaction symmetrically. It cannot predict the result of a speed-matched intervention. [Full precision](../research/ihear/phase1/evidence/five/force_split.csv)
 
-Some labels used in the later research need context:
+![Force and moment for the five pairs](../assets/ihear/03_loads.png)
 
-- **Controller B** is the protected traditional waypoint-MPC execution baseline
-  within those snapshots. Its nominal learning value term is zero; online
-  observation updates alone do not establish continual learning.
-- **18D** denotes an isolated parameterization of motion intent for coordination
-  studies. It is not an 18-joint robot or an approved replacement for B.
-- **H150** is a historical timing/posture schedule variant with specific task
-  and parent-state conditions. Its name is not a runtime qualification.
-- **Learning** covers several value/Q, imitation and RL interfaces with
-  different input/action contracts. Selected trained artifacts exist, but
-  reliable additional benefit over strong traditional alternatives remains open.
+## What did the movement cost?
 
-See [research notes](research-notes/README.md) for the original definitions.
+Tracking RMS uses the norm of the two joint errors against each controller's own logged reference. Knee RMS increased from 0.497° to 1.274°. Jerk RMS uses the second finite difference of true joint velocity on each time grid. It fell by 52.23% at 5 ms and 39.13% at 0.25 ms. A smoother movement can still follow its reference less closely.
 
-## Open Work and Limits
+Mean minimum shank clearance fell from 11.52 to 8.25 mm. Cuff clearance narrowed in every pair, reaching 1.116 mm for the shorter model. Simulated limits constrain these results. They do not establish acceptable loads or clearances for human use.
 
-Motion coordination, transition smoothness, execution timing and learning
-integration remain open. A smooth quintic reference does not by itself make
-the measured human motion or cuff force smooth. Similarly, deterministic
-scientific simulation does not establish host-clock execution readiness.
+![Nominal case showing earlier hold and larger knee tracking errors](../assets/ihear/05_P00_motion.png)
 
-The UR10e is a simulation surrogate. Cuff surface-load proxies and registered
-force gates are engineering quantities, not patient comfort, tissue stress or
-clinical thresholds. Hardware geometry, sensing, calibration, emergency-stop
-behavior and clinical suitability require independent work.
+## Scope
 
-The [roadmap](development-roadmap.md) describes the next engineering questions.
-Historical studies, failures and original hashes remain linked from the
-[experiment index](experiments/README.md).
+Each pair uses seed 44104 with zero added sensor noise, bias or delay. Mass and length vary together within their respective pairs of segments. Passive stiffness and damping remain fixed. These are five prescribed sensitivity cases with one completed run per controller and model. There are no participant data, confidence intervals or estimates of population-level efficacy. Active muscle forces, uncertain preload and independent segment changes remain open questions.

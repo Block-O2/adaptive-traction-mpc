@@ -1,13 +1,14 @@
-# Research Notes
+# Research notes
 
-[Home](../../README.md) · [Overview](../overview.md) · [Experiments](../experiments/README.md)
+[Home](../../README.md) · [Methods](../architecture.md) · [Experiment index](../experiments/README.md)
 
-Use this index to find the reasoning behind each development stage. Existing
-notes stay in their original locations so code and evidence links retain their
-context. Some historical guides describe a then-future stage or a paused study;
-use the dated snapshot when interpreting those statements.
+## Current research
 
-## Notes on This Branch
+The [iHEAR code map](../../research/ihear/README.md) identifies the two simulation paths, the Human Identifier and the baseline policies. The [study design](../overview.md) explains which comparisons are justified. The [Repetition notes](../../research/ihear/repetition/README.md) describe the older multi-cycle parent and its limitations.
+
+The [original research digest in Chinese](../../research/ihear/phase1/evidence/conclusions.md) retains unsuccessful timing, identification and learning studies. Its historical names provide provenance. Use the current run guide for supported commands.
+
+## Foundations on this branch
 
 | Topic | Entry point |
 | --- | --- |
@@ -17,11 +18,9 @@ use the dated snapshot when interpreting those statements.
 | Effective dynamics, trust and MPC contract | [Stage-4 current state](../../stages/stage4_adaptive_control/docs/research/CURRENT_STATE.md) |
 | Previous root README and historical claims | [2026-09-08 README](https://github.com/Block-O2/adaptive-traction-mpc/blob/2c2140deac8ef91aa69c57af886243f68df485ec/README.md) |
 
-## Later Research in the Archive
+## Archived studies
 
-The following links pin the 2026-10-28 archive at
-`11af82a7ee35ae3c8e41e4b84d235a494b117d8d`. They point to retained research,
-not modules integrated into the default branch.
+The archived Stage 5 studies use their original protocols. Links below pin a separate research snapshot at commit `11af82a7`. The current iHEAR runtime includes selected dependencies for the supported simulation paths.
 
 | Topic | Entry point |
 | --- | --- |
@@ -32,7 +31,3 @@ not modules integrated into the default branch.
 | Earlier value/Q, imitation and RL studies | [Learning methods history](https://github.com/Block-O2/adaptive-traction-mpc/blob/11af82a7ee35ae3c8e41e4b84d235a494b117d8d/LEARNING_METHODS_HISTORY.md) |
 | Failed comparisons, contradictory evidence and open limits | [Failure analysis](https://github.com/Block-O2/adaptive-traction-mpc/blob/11af82a7ee35ae3c8e41e4b84d235a494b117d8d/FAILURE_ANALYSIS.md) |
 | Proposed next-generation work | [Architecture discussion](https://github.com/Block-O2/adaptive-traction-mpc/blob/11af82a7ee35ae3c8e41e4b84d235a494b117d8d/NEXT_GENERATION_ARCHITECTURE.md) |
-
-For a portable checkout, start with the archive's reproduction guide rather
-than executing a historical worker with old absolute paths or expired guards.
-No archived study is restarted by this documentation update.

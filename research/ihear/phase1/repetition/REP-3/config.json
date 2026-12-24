@@ -1,0 +1,997 @@
+{
+ "study": "iHEAR-REP-3",
+ "parent": "../iHEAR-REP-2",
+ "distro": "Ubuntu-Research-Verify",
+ "wsl_python": "ENV/envs/adaptive-online-rl-v1/bin/python",
+ "analysis_python": "ENV/python",
+ "parent_digest": "64b589b7f7e4ea2e11f93536b29f337bb0b2bd6c99b31558ec7c21ca42cfae3a",
+ "cpu": [
+  15,
+  23,
+  10
+ ],
+ "observer_cpu": 6,
+ "compiler": {
+  "cmd": [
+   "g++",
+   "-std=c++17",
+   "-O3",
+   "-fno-fast-math",
+   "-ffp-contract=off",
+   "-fPIC",
+   "-shared",
+   "-fvisibility=hidden",
+   "-Wall",
+   "-Wextra",
+   "-IENV/envs/adaptive-traction-mpc/include/python3.10",
+   "-IENV/envs/adaptive-traction-mpc/lib/python3.10/site-packages/numpy/_core/include",
+   "-IENV/envs/adaptive-traction-mpc/lib/python3.10/site-packages/mujoco/include",
+   "src/task_core.cpp",
+   "ENV/envs/adaptive-traction-mpc/lib/python3.10/site-packages/mujoco/libmujoco.so.3.10.0",
+   "-Wl,-rpath,ENV/envs/adaptive-traction-mpc/lib/python3.10/site-packages/mujoco",
+   "-o",
+   "work/task_core.cpython-310-x86_64-linux-gnu.so"
+  ],
+  "src": "1e095d3e098f845b55917ae9a4c75a2c7b005929b488650fff7f639aad75ddc8",
+  "binary": "e13bf650ad5b87d8b6f70fd1ebd3f98cf3a6d94ed25549bd9adfbd48dc87a59b",
+  "mujoco_imports": [
+   "mj_addBufferVFS",
+   "mj_defaultVFS",
+   "mj_deleteData",
+   "mj_deleteModel",
+   "mj_deleteVFS",
+   "mj_forward",
+   "mj_jacSite",
+   "mj_loadModel",
+   "mj_makeData"
+  ]
+ },
+ "parent_environment": {
+  "python": "3.10.21 (main, Aug 27 2026, 14:42:07) [GCC 14.3.0]",
+  "python_path": "ENV/envs/adaptive-online-rl-v1/bin/python",
+  "interpreter": "ENV/envs/adaptive-traction-mpc/bin/python3.10",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "mujoco": "3.10.0",
+  "mujoco_root": "ENV/envs/adaptive-traction-mpc/lib/python3.10/site-packages/mujoco/__init__.py",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "gxx": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+ },
+ "analysis": {
+  "python": "3.10.20 | packaged by conda-forge | (main, Mar  5 2026, 16:36:49) [MSC v.1944 64 bit (AMD64)]",
+  "path": "ENV/python",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "libraries": {
+   "numpy": "2.2.6",
+   "pandas": "2.3.3",
+   "matplotlib": "3.10.8",
+   "imageio-ffmpeg": "0.6.0",
+   "Pillow": "12.2.0"
+  }
+ },
+ "source_baseline": "../BAT-4B.4-D/edge",
+ "human": "P00 nominal",
+ "task": {
+  "name": "high_rom_development_high_rom_nominal_sync_120_v1",
+  "start_return_target_rad": [
+   0.08726646259971647,
+   0.17453292519943295
+  ],
+  "outbound_goal_target_rad": [
+   2.0943951023931953,
+   2.0943951023931953
+  ],
+  "q_bounds_rad": [
+   [
+    0.0,
+    2.181661564992912
+   ],
+   [
+    0.0,
+    2.181661564992912
+   ]
+  ],
+  "joint_angle_completion_tolerance_rad": [
+   0.017453292519943295,
+   0.017453292519943295
+  ],
+  "joint_velocity_completion_tolerance_rad_s": [
+   0.03490658503988659,
+   0.03490658503988659
+  ],
+  "hold_duration_s": 0.5,
+  "phase_timeout_s": 10.0,
+  "task_joint_velocity_limit_rad_s": [
+   0.7853981633974483,
+   1.3089969389957472
+  ],
+  "task_joint_acceleration_limit_rad_s2": [
+   5.235987755982989,
+   10.471975511965978
+  ],
+  "schema": "stage5_goal_task_v1",
+  "provisional_not_hardware_or_clinically_calibrated": true,
+  "source_fixture": "Stage-5 low/moderate cold-start prefix endpoints"
+ },
+ "frequencies_Hz": {
+  "planner": 20,
+  "feedback": 200,
+  "physics": 4000
+ },
+ "limits": {
+  "torque": [
+   436.0,
+   436.0,
+   194.0,
+   102.0,
+   66.0,
+   66.0
+  ],
+  "rom": [
+   [
+    0.0,
+    2.181661564992912
+   ],
+   [
+    0.0,
+    2.181661564992912
+   ]
+  ],
+  "robotv": [
+   2.0943951023931953,
+   2.0943951023931953,
+   3.141592653589793,
+   4.084070449666731,
+   4.1887902047863905,
+   4.1887902047863905
+  ]
+ },
+ "model": {
+  "source": "archive/single_layer_force_mpc_v01_pilot5/S/measurements/sci_full_C3_0/inputs.pkl",
+  "input_sha256": "4756a57e961dce5a589b4f132e035c14dea7450a456224063b0cfffb430d082b",
+  "case_sha256": "d9f4d636b98db5792cf4b50915f4509bf2274c1c80764d6d8629bf22e3ae9b96",
+  "sequence": 351,
+  "identifier": "OFF",
+  "historical_belief": {
+   "schema": "adaptive_human_belief_v22",
+   "sequence": 351,
+   "beta": [
+    1.4451233039097302,
+    0.20161343448443397,
+    0.33970720234971163,
+    33.481194688226964,
+    7.74851971731362,
+    10.159575041330715,
+    9.987000154964967,
+    1.4653489446915828,
+    1.598634522909194,
+    5.241074508782824,
+    4.969099460375576
+   ],
+   "state_residual_weights_nm": [
+    [
+     0.012653188793919502,
+     -0.0051336216765736345,
+     -0.006099410209382203,
+     0.01070013625201122,
+     0.01487399401243008
+    ],
+    [
+     -0.001760747453369063,
+     0.001784680524449029,
+     0.00029423100439591305,
+     -0.0032114623696964106,
+     -0.0030138804564074782
+    ]
+   ],
+   "residual_limit_nm": 12.0,
+   "effective_geometry": {
+    "origin_world_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "plane_x_world": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "joint_axis_world": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "plane_z_world": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "hip_plane_m": [
+     -1.0907642158687088e-05,
+     0.06209750170616579
+    ],
+    "thigh_length_m": 0.4368908666686368,
+    "knee_to_cuff_in_cuff_m": [
+     0.2885474410797591,
+     0.0
+    ]
+   },
+   "geometry_source": "ONLINE_ESTIMATED",
+   "dynamics_source": "ONLINE_ESTIMATED",
+   "residual_source": "ONLINE_ESTIMATED",
+   "dynamics_sample_count": 351,
+   "accepted_beta_update_count": 11,
+   "residual_update_count": 351,
+   "deployable_truth_consumed": false
+  },
+  "commissioning_samples": 357,
+  "fit_performed": false
+ },
+ "identifier": "OFF",
+ "learning": false,
+ "executed_outbound_deg": [
+  120,
+  120
+ ],
+ "return_deg": [
+  5,
+  10
+ ],
+ "hold_s": 0.5,
+ "task_limit_s": 30,
+ "mode": "science",
+ "strict": "NOT_TESTED",
+ "native_sha256": "e13bf650ad5b87d8b6f70fd1ebd3f98cf3a6d94ed25549bd9adfbd48dc87a59b",
+ "baseline_sha256": "e0d5c4b2207f0012c52fe2b41586f22962cc82b2a639f5c9186469ae9f762aab",
+ "baseline_binary": "e85c086c8848029be70599eacb4a589ef3430eba169d03c156e00be4680da207",
+ "minimum_WSL_available_kib_before_start": 5150000,
+ "capacity": "6000*N+(N-1)*(10+extra_ticks)",
+ "hold_change": "retain native binary64 dwell and 1e-12 tolerance",
+ "transition": "natural, extra_ticks=0",
+ "offline": {
+  "reference_T": 5.6850000000000005,
+  "return_T": 5.78,
+  "computed_caps": {
+   "T": 5.6850000000000005,
+   "JF": 486.9393845674808,
+   "JM": 42.415474710949795,
+   "Favg": 85.65336579902915,
+   "Mavg": 7.460945419692136,
+   "Fmax": 102.04999397896817,
+   "Mmax": 16.04028570472814,
+   "Fp05": 58.28126263160277,
+   "Fp50": 90.565153887584,
+   "Fp95": 101.87073111196585,
+   "Fstd": 14.134557362893553,
+   "Fpeak_s": 1.6800000000000002,
+   "Mpeak_s": 0.42000000000000004
+  },
+  "cases": [
+   {
+    "name": "D0",
+    "kind": "mix",
+    "h": 0,
+    "k": 0
+   },
+   {
+    "name": "MH",
+    "kind": "mix",
+    "h": 1,
+    "k": 0
+   },
+   {
+    "name": "MK",
+    "kind": "mix",
+    "h": 0,
+    "k": 1
+   },
+   {
+    "name": "MF",
+    "kind": "mix",
+    "h": 1,
+    "k": 1
+   },
+   {
+    "name": "MG",
+    "kind": "G",
+    "h": 0,
+    "k": 0
+   },
+   {
+    "name": "MT",
+    "kind": "T",
+    "h": 0,
+    "k": 0
+   },
+   {
+    "name": "MK5",
+    "kind": "mix",
+    "h": 0,
+    "k": 0.05
+   },
+   {
+    "name": "MK10",
+    "kind": "mix",
+    "h": 0,
+    "k": 0.1
+   },
+   {
+    "name": "MK15",
+    "kind": "mix",
+    "h": 0,
+    "k": 0.15
+   },
+   {
+    "name": "MK20",
+    "kind": "mix",
+    "h": 0,
+    "k": 0.2
+   },
+   {
+    "name": "MK25",
+    "kind": "mix",
+    "h": 0,
+    "k": 0.25
+   },
+   {
+    "name": "MK30",
+    "kind": "mix",
+    "h": 0,
+    "k": 0.3
+   },
+   {
+    "name": "MK40",
+    "kind": "mix",
+    "h": 0,
+    "k": 0.4
+   },
+   {
+    "name": "MK50",
+    "kind": "mix",
+    "h": 0,
+    "k": 0.5
+   },
+   {
+    "name": "MK75",
+    "kind": "mix",
+    "h": 0,
+    "k": 0.75
+   },
+   {
+    "name": "H10K0",
+    "kind": "mix",
+    "h": 0.1,
+    "k": 0
+   },
+   {
+    "name": "H10K5",
+    "kind": "mix",
+    "h": 0.1,
+    "k": 0.05
+   },
+   {
+    "name": "H10K10",
+    "kind": "mix",
+    "h": 0.1,
+    "k": 0.1
+   },
+   {
+    "name": "H10K15",
+    "kind": "mix",
+    "h": 0.1,
+    "k": 0.15
+   },
+   {
+    "name": "H10K20",
+    "kind": "mix",
+    "h": 0.1,
+    "k": 0.2
+   },
+   {
+    "name": "H10K25",
+    "kind": "mix",
+    "h": 0.1,
+    "k": 0.25
+   },
+   {
+    "name": "H10K30",
+    "kind": "mix",
+    "h": 0.1,
+    "k": 0.3
+   },
+   {
+    "name": "H10K40",
+    "kind": "mix",
+    "h": 0.1,
+    "k": 0.4
+   },
+   {
+    "name": "H10K50",
+    "kind": "mix",
+    "h": 0.1,
+    "k": 0.5
+   },
+   {
+    "name": "H10K75",
+    "kind": "mix",
+    "h": 0.1,
+    "k": 0.75
+   },
+   {
+    "name": "H10K100",
+    "kind": "mix",
+    "h": 0.1,
+    "k": 1.0
+   },
+   {
+    "name": "H25K0",
+    "kind": "mix",
+    "h": 0.25,
+    "k": 0
+   },
+   {
+    "name": "H25K5",
+    "kind": "mix",
+    "h": 0.25,
+    "k": 0.05
+   },
+   {
+    "name": "H25K10",
+    "kind": "mix",
+    "h": 0.25,
+    "k": 0.1
+   },
+   {
+    "name": "H25K15",
+    "kind": "mix",
+    "h": 0.25,
+    "k": 0.15
+   },
+   {
+    "name": "H25K20",
+    "kind": "mix",
+    "h": 0.25,
+    "k": 0.2
+   },
+   {
+    "name": "H25K25",
+    "kind": "mix",
+    "h": 0.25,
+    "k": 0.25
+   },
+   {
+    "name": "H25K30",
+    "kind": "mix",
+    "h": 0.25,
+    "k": 0.3
+   },
+   {
+    "name": "H25K40",
+    "kind": "mix",
+    "h": 0.25,
+    "k": 0.4
+   },
+   {
+    "name": "H25K50",
+    "kind": "mix",
+    "h": 0.25,
+    "k": 0.5
+   },
+   {
+    "name": "H25K75",
+    "kind": "mix",
+    "h": 0.25,
+    "k": 0.75
+   },
+   {
+    "name": "H25K100",
+    "kind": "mix",
+    "h": 0.25,
+    "k": 1.0
+   },
+   {
+    "name": "H50K0",
+    "kind": "mix",
+    "h": 0.5,
+    "k": 0
+   },
+   {
+    "name": "H50K5",
+    "kind": "mix",
+    "h": 0.5,
+    "k": 0.05
+   },
+   {
+    "name": "H50K10",
+    "kind": "mix",
+    "h": 0.5,
+    "k": 0.1
+   },
+   {
+    "name": "H50K15",
+    "kind": "mix",
+    "h": 0.5,
+    "k": 0.15
+   },
+   {
+    "name": "H50K20",
+    "kind": "mix",
+    "h": 0.5,
+    "k": 0.2
+   },
+   {
+    "name": "H50K25",
+    "kind": "mix",
+    "h": 0.5,
+    "k": 0.25
+   },
+   {
+    "name": "H50K30",
+    "kind": "mix",
+    "h": 0.5,
+    "k": 0.3
+   },
+   {
+    "name": "H50K40",
+    "kind": "mix",
+    "h": 0.5,
+    "k": 0.4
+   },
+   {
+    "name": "H50K50",
+    "kind": "mix",
+    "h": 0.5,
+    "k": 0.5
+   },
+   {
+    "name": "H50K75",
+    "kind": "mix",
+    "h": 0.5,
+    "k": 0.75
+   },
+   {
+    "name": "H50K100",
+    "kind": "mix",
+    "h": 0.5,
+    "k": 1.0
+   },
+   {
+    "name": "H75K0",
+    "kind": "mix",
+    "h": 0.75,
+    "k": 0
+   },
+   {
+    "name": "H75K5",
+    "kind": "mix",
+    "h": 0.75,
+    "k": 0.05
+   },
+   {
+    "name": "H75K10",
+    "kind": "mix",
+    "h": 0.75,
+    "k": 0.1
+   },
+   {
+    "name": "H75K15",
+    "kind": "mix",
+    "h": 0.75,
+    "k": 0.15
+   },
+   {
+    "name": "H75K20",
+    "kind": "mix",
+    "h": 0.75,
+    "k": 0.2
+   },
+   {
+    "name": "H75K25",
+    "kind": "mix",
+    "h": 0.75,
+    "k": 0.25
+   },
+   {
+    "name": "H75K30",
+    "kind": "mix",
+    "h": 0.75,
+    "k": 0.3
+   },
+   {
+    "name": "H75K40",
+    "kind": "mix",
+    "h": 0.75,
+    "k": 0.4
+   },
+   {
+    "name": "H75K50",
+    "kind": "mix",
+    "h": 0.75,
+    "k": 0.5
+   },
+   {
+    "name": "H75K75",
+    "kind": "mix",
+    "h": 0.75,
+    "k": 0.75
+   },
+   {
+    "name": "H75K100",
+    "kind": "mix",
+    "h": 0.75,
+    "k": 1.0
+   },
+   {
+    "name": "H100K5",
+    "kind": "mix",
+    "h": 1.0,
+    "k": 0.05
+   },
+   {
+    "name": "H100K10",
+    "kind": "mix",
+    "h": 1.0,
+    "k": 0.1
+   },
+   {
+    "name": "H100K15",
+    "kind": "mix",
+    "h": 1.0,
+    "k": 0.15
+   },
+   {
+    "name": "H100K20",
+    "kind": "mix",
+    "h": 1.0,
+    "k": 0.2
+   },
+   {
+    "name": "H100K25",
+    "kind": "mix",
+    "h": 1.0,
+    "k": 0.25
+   },
+   {
+    "name": "H100K30",
+    "kind": "mix",
+    "h": 1.0,
+    "k": 0.3
+   },
+   {
+    "name": "H100K40",
+    "kind": "mix",
+    "h": 1.0,
+    "k": 0.4
+   },
+   {
+    "name": "H100K50",
+    "kind": "mix",
+    "h": 1.0,
+    "k": 0.5
+   },
+   {
+    "name": "H100K75",
+    "kind": "mix",
+    "h": 1.0,
+    "k": 0.75
+   },
+   {
+    "name": "M5",
+    "kind": "mix",
+    "h": 0.05,
+    "k": 0.05
+   },
+   {
+    "name": "M15",
+    "kind": "mix",
+    "h": 0.15,
+    "k": 0.15
+   },
+   {
+    "name": "M20",
+    "kind": "mix",
+    "h": 0.2,
+    "k": 0.2
+   },
+   {
+    "name": "M30",
+    "kind": "mix",
+    "h": 0.3,
+    "k": 0.3
+   },
+   {
+    "name": "M40",
+    "kind": "mix",
+    "h": 0.4,
+    "k": 0.4
+   },
+   {
+    "name": "reverse5",
+    "kind": "mix",
+    "h": 0,
+    "k": -0.05
+   },
+   {
+    "name": "reverse10",
+    "kind": "mix",
+    "h": 0,
+    "k": -0.1
+   },
+   {
+    "name": "reverse20",
+    "kind": "mix",
+    "h": 0,
+    "k": -0.2
+   }
+  ],
+  "weights": [
+   1.0,
+   1.05,
+   1.1,
+   1.2,
+   1.3,
+   1.5,
+   2.0
+  ],
+  "grid": 22741,
+  "screen": "sample only",
+  "dt": 0.00025
+ },
+ "screen": {
+  "reference_v_deg_s": [
+   22.5,
+   37.5
+  ],
+  "reference_a_deg_s2": [
+   75.0,
+   150.0
+  ],
+  "peak_N": 200,
+  "peak_Nm": 60,
+  "floor_m": 0.0001,
+  "initial_grid_s": 0.005,
+  "dense_grid_s": 0.00025
+ },
+ "interface": {
+  "launch_after": 2,
+  "past_outbound": 2,
+  "past_return": "previous complete repetition",
+  "terminal_release_s": 5.05,
+  "feedback_s_inv": 4.0,
+  "correction_cap_deg_s": 6.0,
+  "mismatch_gain": 0.45,
+  "description": "E2 prefers a checked extra prefix. E1 uses it whenever admissible. Both retain D as fallback."
+ },
+ "condition": {
+  "D0": {
+   "rounds": 6,
+   "mode": "original"
+  },
+  "D0Z": {
+   "rounds": 4,
+   "mode": "zero",
+   "last": 3,
+   "shape": {}
+  },
+  "EF": {
+   "rounds": 4,
+   "mode": "E1",
+   "last": 3,
+   "shape": {
+    "h": 1,
+    "k": 1
+   }
+  },
+  "EK20": {
+   "rounds": 4,
+   "mode": "E1",
+   "last": 3,
+   "shape": {
+    "k": 0.2
+   }
+  },
+  "LB": {
+   "rounds": 4,
+   "mode": "E2",
+   "last": 3,
+   "shape": {
+    "k": 0,
+    "bumps": [
+     [
+      1,
+      0.2,
+      0.15,
+      -1.3
+     ],
+     [
+      1,
+      0.34,
+      0.17,
+      -1.6
+     ],
+     [
+      1,
+      0.54,
+      0.19,
+      3.7
+     ],
+     [
+      1,
+      0.67,
+      0.18,
+      3.5
+     ]
+    ]
+   }
+  },
+  "LC": {
+   "rounds": 4,
+   "mode": "E2",
+   "last": 3,
+   "shape": {
+    "k": 0.025,
+    "bumps": [
+     [
+      1,
+      0.2,
+      0.15,
+      -1
+     ],
+     [
+      1,
+      0.34,
+      0.17,
+      -0.9
+     ],
+     [
+      1,
+      0.54,
+      0.19,
+      4.3
+     ],
+     [
+      1,
+      0.67,
+      0.18,
+      4.5
+     ]
+    ]
+   }
+  },
+  "LE": {
+   "rounds": 4,
+   "mode": "E2",
+   "last": 3,
+   "shape": {
+    "k": 0,
+    "bumps": [
+     [
+      1,
+      0.2,
+      0.15,
+      -1.3
+     ],
+     [
+      1,
+      0.34,
+      0.17,
+      -1.6
+     ]
+    ]
+   }
+  },
+  "MF": {
+   "rounds": 4,
+   "mode": "E2",
+   "last": 3,
+   "shape": {
+    "h": 1,
+    "k": 1
+   }
+  },
+  "MG": {
+   "rounds": 4,
+   "mode": "E2",
+   "last": 3,
+   "shape": {
+    "mode": "G"
+   }
+  },
+  "MH": {
+   "rounds": 4,
+   "mode": "E2",
+   "last": 3,
+   "shape": {
+    "h": 1
+   }
+  },
+  "MK": {
+   "rounds": 4,
+   "mode": "E2",
+   "last": 3,
+   "shape": {
+    "k": 1
+   }
+  },
+  "MK10": {
+   "rounds": 4,
+   "mode": "E2",
+   "last": 3,
+   "shape": {
+    "k": 0.1
+   }
+  },
+  "MK20": {
+   "rounds": 4,
+   "mode": "E2",
+   "last": 3,
+   "shape": {
+    "k": 0.2
+   }
+  },
+  "MK30": {
+   "rounds": 4,
+   "mode": "E2",
+   "last": 3,
+   "shape": {
+    "k": 0.3
+   }
+  },
+  "MK50": {
+   "rounds": 4,
+   "mode": "E2",
+   "last": 3,
+   "shape": {
+    "k": 0.5
+   }
+  },
+  "MT": {
+   "rounds": 4,
+   "mode": "E2",
+   "last": 3,
+   "shape": {
+    "mode": "T"
+   }
+  },
+  "P0": {
+   "rounds": 4,
+   "mode": "E2",
+   "last": 3,
+   "shape": {
+    "k": 0,
+    "h": 0
+   }
+  },
+  "SK20": {
+   "rounds": 8,
+   "mode": "E2",
+   "last": 7,
+   "shape": {
+    "k": 0.2
+   }
+  },
+  "SLE": {
+   "rounds": 8,
+   "mode": "E2",
+   "last": 7,
+   "shape": {
+    "k": 0,
+    "bumps": [
+     [
+      1,
+      0.2,
+      0.15,
+      -1.3
+     ],
+     [
+      1,
+      0.34,
+      0.17,
+      -1.6
+     ]
+    ]
+   }
+  }
+ }
+}
